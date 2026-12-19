@@ -87,6 +87,6 @@ The `doc-coauthoring` skill is not in gek: its upstream (anthropics/skills) has 
 - **`.env` guard false positives.** Any shell command that names a `.env…` file is blocked, including harmless ones such as `echo .env >> .gitignore`. Edit `.gitignore` with the editor tools instead, or make that change yourself.
 - **The guard cannot see everything.** A script that opens `.env` by itself, or a broad `grep -r` that happens to read it, is not caught. The rule in `rules.md` covers those.
 - **Rules cost context.** `rules.md` (about 9,000 characters, roughly 2,300 tokens) is added to every session, and again after each compaction.
-- **task-observer updates.** Approved skill updates go to the gek source repository, not to the installed plugin copy, which gek updates overwrite.
+- **task-observer updates.** Approved skill updates stay staged in `~/.task-observer/skill-updates/`; they are never applied to the installed plugin copy, which gek updates overwrite.
 - **Impeccable `hooks on`** looks for the skill under `~/.claude/skills/`; with gek the skill lives in the plugin folder, so that optional command may not find it.
 - **graphify on Linux and macOS** uses upstream's bash instructions unmodified; gek has not been tested on those systems yet.

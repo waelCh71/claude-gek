@@ -44,7 +44,7 @@ Before the first tool call of any session, the first turn after a compaction inc
 
 After each task, list this session's observation records and append, in the same turn, a one-line summary of it to skill-observations/checkpoints.log (ids and titles, or "none logged" plus one line per user correction and per incident, each with why it is not an observation), never from memory. The reply names what was logged, or that nothing was, in one line; details are in that file. It catches a skill that never ran.
 
-The task-observer workspace is `~/.task-observer`, one global workspace for every project: expand `~` to the user's home directory and pass the absolute path to the skill's scripts. Every path the skill uses derives from that root, never from the working directory; never create `skill-observations/` or `skill-updates/` inside a project. A subagent dispatched by a session that runs this protocol does not run it and does not write to the log; it reports its findings to its caller. A staged skill update is never applied to the installed plugin copy (updates overwrite it): when the user approves one, apply it to the gek source repository. Never register an OS scheduled task for the weekly review; the user runs reviews by hand.
+The task-observer workspace is `~/.task-observer`, one global workspace for every project: expand `~` to the user's home directory and pass the absolute path to the skill's scripts. Every path the skill uses derives from that root, never from the working directory; never create `skill-observations/` or `skill-updates/` inside a project. A subagent dispatched by a session that runs this protocol does not run it and does not write to the log; it reports its findings to its caller. A staged skill update is never applied to the installed plugin copy (updates overwrite it): when the user approves one, leave it staged in `~/.task-observer/skill-updates/` and tell the user its path. Never register an OS scheduled task for the weekly review; the user runs reviews by hand.
 
 ## Handoff files
 
@@ -52,7 +52,7 @@ Every handoff file you create (a file meant to let another session, agent or per
 
 ## Response style: ponytail for code, caveman for chat prose
 
-Two plugins come with gek: **ponytail** (always on) and **caveman** (inactive by default, `CAVEMAN_DEFAULT_MODE=manual`). Use each only for its own job:
+Two plugins come with gek: **ponytail** (always on) and **caveman** (inactive once `/gek:setup` has set `CAVEMAN_DEFAULT_MODE=manual`; without that setting caveman starts on). Use each only for its own job:
 
 | Situation | Style |
 |---|---|

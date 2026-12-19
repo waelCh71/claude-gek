@@ -10,10 +10,10 @@ What a plugin cannot do on its own, and how to do it. Run the commands in a norm
 ## 2. Install
 
 ```bash
-claude plugin install gek --marketplace <owner>/<repo>
+claude plugin install gek --marketplace waelCh71/claude-gek
 ```
 
-This adds the gek marketplace, installs gek, and installs its companion plugins: ponytail, caveman, diagram-design and egm (pinned to reviewed commits in the gek marketplace), and context7 and claude-code-setup (from Anthropic's official marketplace). Inside a session, the same is `/plugin marketplace add <owner>/<repo>` and then `/plugin install gek@gek`.
+This adds the gek marketplace, installs gek, and installs its companion plugins: ponytail, caveman, diagram-design and egm (pinned to reviewed commits in the gek marketplace), and context7 and claude-code-setup (from Anthropic's official marketplace). Inside a session, the same is `/plugin marketplace add waelCh71/claude-gek` and then `/plugin install gek@gek`.
 
 ## 3. Settings: run `/gek:setup`
 

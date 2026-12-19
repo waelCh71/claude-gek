@@ -1,12 +1,55 @@
 # gek — Grounded Engineer Kit
 
-A Claude Code plugin for software engineers starting a new project: reviewed skills, a review agent, working rules, a `.env` guard, and a pinned set of companion plugins, installed with one command.
+A starter kit for software engineers who want to use Claude Code properly: the rules, skills, hooks and companion plugins that make Claude work well, and the tools they need, installed with one command. It works on any project, a new one or one that already exists and runs.
+
+## What it's for
+
+| When you need to | gek gives you |
+|---|---|
+| Understand a codebase you did not write, or bring Claude up to speed on it | `/gek:graphify` builds a knowledge graph of the code and docs that you can query. `/gek:codebase-onboarding` writes an onboarding guide and a starter `CLAUDE.md`. `/gek:rederive` teaches the design by having you re-derive it. `/gek:architecture-decision-records` reads existing ADRs to explain past decisions. |
+| Read specs that live in office files | `/gek:convert-documents-to-markdown` turns Word, Excel, PowerPoint, OpenDocument, RTF, EPUB and CSV files into Markdown Claude can read. |
+| Plan a feature or a change before building it | `/gek:grill-me` questions the plan until its gaps show. `/gek:prototype` answers a design question with throwaway code. `/gek:architecture-decision-records` records the decision. EGM reviews design documents with fresh reviewers, and diagram-design draws the architecture. |
+| Change code without breaking what works | ponytail keeps each change as small as it can be. `/gek:tdd` works test-first. `gek:silent-failure-hunter` looks for swallowed errors and bad fallbacks. `/security-review` runs when a feature is finished. context7 fetches current library docs. The advisor rule makes Claude name the biggest risk first and say how sure it is. |
+| Build and test web interfaces | `/gek:hallmark` designs new pages, `/gek:impeccable` critiques and polishes existing ones, and `/gek:playwright-cli` drives a browser to test them. |
+| Keep secrets out of Claude's reach | A hook blocks any tool call that names a `.env*` file. `/gek:setup` adds matching deny rules and turns telemetry off. |
+| Spend fewer tokens | The rtk hook shortens shell output when rtk is installed, and caveman keeps chat replies short. |
+| Hand work over to someone else | Handoff files follow a fixed six-section format. `/gek:humanizer` cleans up prose other people will read, and `/gek:slidev` builds slide decks. |
+| Improve your Claude setup over time | `/gek:task-observer` turns corrections into reviewed skill updates. `/gek:find-skills` searches for existing skills, and `/gek:skill-inspector` checks one before you install it. `/gek:writing-for-agents` helps write skills and `CLAUDE.md` files, and claude-code-setup recommends automations for a repo. |
+
+## Install
+
+You need Claude Code 2.1.324 or later and Node.js 20 or later ([why](SETUP.md#1-requirements)).
+
+**1. Install the plugin.** In a terminal:
 
 ```bash
-claude plugin install gek --marketplace <owner>/<repo>
+claude plugin install gek --marketplace waelCh71/claude-gek
 ```
 
-Inside a session, the same is `/plugin install gek --marketplace <owner>/<repo>`. Then run `/gek:setup` for the settings a plugin cannot ship. Requirements, tools and known limits are in [SETUP.md](SETUP.md).
+Or from inside a Claude Code session:
+
+```
+/plugin install gek --marketplace waelCh71/claude-gek
+```
+
+This also installs the companion plugins: ponytail, caveman, diagram-design, egm, context7 and claude-code-setup.
+
+**2. Restart Claude Code, then run the setup once:**
+
+```
+/gek:setup
+```
+
+A plugin cannot change your settings by itself, so `/gek:setup` does it one step at a time:
+
+- Shows each setting it would add to `~/.claude/settings.json` (telemetry off, caveman off until you ask for it, the `.env` deny rules and a few more) and says what it does.
+- Writes nothing until you say yes, and backs up the file first.
+- Adds only what is missing. Settings you already have stay as they are.
+- Lists the command-line tools some skills need (uv, graphify, anydoc and others) with the install command for your system. You run those commands yourself.
+
+**3. Restart Claude Code once more** so the new settings take effect.
+
+Every setting, tool and known limit is listed in [SETUP.md](SETUP.md).
 
 ## What you get
 

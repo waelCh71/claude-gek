@@ -3,7 +3,7 @@
   "displayName": "gek — Grounded Engineer Kit",
   "version": "0.1.0",
   "description": "Starter kit for software engineers: reviewed skills, a silent-failure review agent, working rules, a .env guard, and a pinned set of companion plugins.",
-  "author": { "name": "gek" },
+  "author": { "name": "waelCh71" },
   "license": "MIT",
   "keywords": ["starter-kit", "skills", "rules", "security"],
   "dependencies": [

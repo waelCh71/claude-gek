@@ -1,7 +1,7 @@
 {
   "name": "gek",
   "owner": {
-    "name": "gek"
+    "name": "waelCh71"
   },
   "description": "gek (Grounded Engineer Kit) and the companion plugins it depends on, each pinned to a reviewed commit.",
   "allowCrossMarketplaceDependenciesOn": [

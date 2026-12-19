@@ -1,0 +1,53 @@
+{
+  "name": "gek",
+  "owner": {
+    "name": "gek"
+  },
+  "description": "gek (Grounded Engineer Kit) and the companion plugins it depends on, each pinned to a reviewed commit.",
+  "allowCrossMarketplaceDependenciesOn": [
+    "claude-plugins-official"
+  ],
+  "plugins": [
+    {
+      "name": "gek",
+      "source": "./",
+      "description": "Starter kit for software engineers: reviewed skills, a review agent, working rules and a .env guard."
+    },
+    {
+      "name": "ponytail",
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail",
+        "sha": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846"
+      },
+      "description": "Smallest-change coding rules (v5.3.3)."
+    },
+    {
+      "name": "caveman",
+      "source": {
+        "source": "github",
+        "repo": "JuliusBrussee/caveman",
+        "sha": "a192894723a8f47e7f504c7b5041967ff1f18e55"
+      },
+      "description": "Terse reply style, manual mode (v4.1.0)."
+    },
+    {
+      "name": "diagram-design",
+      "source": {
+        "source": "github",
+        "repo": "cathrynlavery/diagram-design",
+        "sha": "d7b0176d7e60c6f2ff54067991491ac7622c81fb"
+      },
+      "description": "Editorial diagrams as HTML/SVG/PNG (v2.6.170)."
+    },
+    {
+      "name": "egm",
+      "source": {
+        "source": "github",
+        "repo": "google/elephant-goldfish-model",
+        "sha": "c01b71c8cdd099c96a403743a0c18f29e1d2f738"
+      },
+      "description": "Elephant-Goldfish Model multi-agent document reviews (v0.2.0)."
+    }
+  ]
+}

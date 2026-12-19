@@ -1,0 +1,24 @@
+{
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1",
+    "CAVEMAN_DEFAULT_MODE": "manual",
+    "DISABLE_TELEMETRY": "1",
+    "NO_UPDATE_NOTIFIER": "1",
+    "IMPECCABLE_NO_TELEMETRY": "1",
+    "GRAPHIFY_QUERY_LOG_DISABLE": "1",
+    "GRAPHIFY_BACKEND": "none"
+  },
+  "permissions": {
+    "deny": [
+      "Read(**/.env)",
+      "Edit(**/.env)",
+      "Bash(* .env)",
+      "Bash(* .env *)",
+      "Bash(* */.env)",
+      "Bash(* */.env *)"
+    ]
+  },
+  "pluginConfigs": {
+    "ponytail@gek": { "options": { "ledger": false } }
+  }
+}
